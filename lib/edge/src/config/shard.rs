@@ -335,6 +335,7 @@ impl EdgeConfig {
             } else {
                 CacheAfterBuild::Drop
             },
+            temp_segment_absorb_max_points: 0,
         }
     }
 

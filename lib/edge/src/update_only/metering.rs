@@ -27,6 +27,7 @@ impl UpdateMetering {
             sparse_vectors: _,
             live_vector_names: _,
             cache_after_build: _,
+            temp_segment_absorb_max_points: _,
         } = optimizer_config;
         let indexed = SegmentConfig {
             vector_data: dense_vectors
