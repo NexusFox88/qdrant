@@ -290,7 +290,9 @@ impl SegmentHolder {
         }
         drop(target_write);
 
-        target_segment.read().flush(true)?;
+        // A background flush may have captured the target's flushers and not run them yet.
+        // Flushing in between would corrupt the target's storage, see `with_flush_serialized`.
+        self.with_flush_serialized(|| target_segment.read().flush(true))?;
 
         drop(tmp_read);
         drop(tmp_segment);
