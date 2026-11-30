@@ -82,10 +82,7 @@ impl LocalShard {
         let applied_seq_handler = self.applied_seq_handler.clone();
         let applied_seq_path = applied_seq_handler.path().to_path_buf();
 
-        let absorb_max_points = self
-            .shared_storage_config
-            .snapshots_config
-            .temp_segment_absorb_max_points;
+        let absorb_max_points = self.shared_storage_config.temp_segment_absorb_max_points;
 
         let tar = tar.clone();
         let temp_path = temp_path.to_path_buf();

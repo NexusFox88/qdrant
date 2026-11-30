@@ -30,14 +30,6 @@ pub struct SnapshotsConfig {
     pub s3_config: Option<S3Config>,
     pub gcs_config: Option<GcsConfig>,
     pub azure_config: Option<AzureConfig>,
-    /// Points written while a shard snapshot is taken go into a temporary segment. If it holds
-    /// at most this many points when the snapshot is done, they are moved into an existing
-    /// appendable segment and the temporary segment is removed. Otherwise it is kept as a regular
-    /// segment. `0` always keeps it.
-    ///
-    /// The shard blocks reads and writes while the points are moved, so keep this small.
-    #[serde(default)]
-    pub temp_segment_absorb_max_points: usize,
 }
 
 #[derive(Clone, Copy, Debug, Default, Deserialize, PartialEq, Eq)]
